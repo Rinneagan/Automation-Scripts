@@ -52,6 +52,8 @@ def restore_files():
             logging.warning("Could not delete 'SingularS' folder: " + str(e))
 
 if __name__ == "__main__":
+    print(f"🔄 Starting restore operation on: {FOLDER_TO_RESTORE}")
     logging.info("Starting restore operation...")
     restore_files()
+    print("✅ Restore operation completed.")
     logging.info("Restore operation completed.")

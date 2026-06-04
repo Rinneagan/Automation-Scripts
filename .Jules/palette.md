@@ -1,0 +1,3 @@
+## 2024-06-04 - Visual Feedback for CLI Scripts
+**Learning:** CLI scripts, especially those that run in the background or perform file operations, benefit significantly from visual stdout feedback (e.g., emojis, status messages) to supplement background logging. This makes the user experience much more pleasant and reassures users of the script's state without requiring them to parse log files.
+**Action:** When working on CLI scripts, ensure that key actions (starting, stopping, completing operations) emit clear, well-formatted messages (often with emojis) to stdout.
