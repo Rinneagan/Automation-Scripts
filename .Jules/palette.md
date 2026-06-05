@@ -1,0 +1,3 @@
+## 2024-06-05 - Visual Feedback for CLI Applications
+**Learning:** Background CLI applications that process files (like folder monitoring scripts) can feel unresponsive or "dead" to the user if they only output to hidden log files. Users need immediate, visible confirmation that the application is actively running, detecting changes, and performing its core functions.
+**Action:** Always include stdout `print` statements (enhanced with emojis for quick scanning) alongside standard file-based logging for key lifecycle events (start/stop) and core actions (detecting, moving, reverting files) in CLI scripts to ensure the user knows the application is working correctly.
