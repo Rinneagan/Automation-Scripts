@@ -1,0 +1,3 @@
+## 2024-06-06 - CLI Visual Feedback
+**Learning:** CLI tools that only write to log files feel unresponsive to users executing them in a terminal. Users need immediate, visual feedback in the terminal (stdout) to confirm that a script has started, is running, or has completed its task successfully.
+**Action:** Always include stdout print statements (using emojis for quick visual parsing) at key lifecycle events (startup, completion, errors) in CLI scripts, alongside file-based logging.
