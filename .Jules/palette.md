@@ -1,0 +1,3 @@
+## 2024-06-10 - Adding Visual Feedback to CLI Background Scripts
+**Learning:** Python CLI scripts that operate entirely in the background without a UI can leave users anxious or confused about whether file manipulations (like grouping and restoring) are actually working.
+**Action:** Always provide immediate standard output (stdout) feedback, augmented with emojis for quick visual scanning (e.g. 📂, 🔁, 🗑️), alongside standard file-based logging for background scripts.
