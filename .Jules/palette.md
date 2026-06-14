@@ -1,0 +1,3 @@
+## 2024-06-14 - Add CLI Visual Feedback with Emojis
+**Learning:** For background CLI tools without a GUI, visual feedback via `stdout` (with emojis) is critical to prevent user confusion and reassure them that the tool is working correctly and actively responding to background events.
+**Action:** Always include prominent `print` statements to stdout for crucial application lifecycle events and file operations, alongside standard background file logging.
