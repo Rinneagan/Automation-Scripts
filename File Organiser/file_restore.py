@@ -25,6 +25,7 @@ def restore_files():
                 try:
                     shutil.move(src, dst)
                     logging.info(f"Restored '{file}' from '{item}' to main folder")
+                    print(f"✅ Restored '{file}' from '{item}' to main folder")
                 except Exception as e:
                     logging.error(f"Error restoring '{file}' from '{item}': {e}")
             # Delete the empty folder
@@ -53,5 +54,7 @@ def restore_files():
 
 if __name__ == "__main__":
     logging.info("Starting restore operation...")
+    print("🔄 Starting restore operation...")
     restore_files()
     logging.info("Restore operation completed.")
+    print("✅ Restore operation completed.")
