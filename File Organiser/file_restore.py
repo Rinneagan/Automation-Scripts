@@ -25,14 +25,18 @@ def restore_files():
                 try:
                     shutil.move(src, dst)
                     logging.info(f"Restored '{file}' from '{item}' to main folder")
+                    print(f"🔁 Restored '{file}' from '{item}' to main folder")
                 except Exception as e:
                     logging.error(f"Error restoring '{file}' from '{item}': {e}")
+                    print(f"❌ Error restoring '{file}' from '{item}': {e}")
             # Delete the empty folder
             try:
                 os.rmdir(item_path)
                 logging.info(f"Deleted empty folder '{item}'")
+                print(f"🗑️ Deleted empty folder '{item}'")
             except Exception as e:
                 logging.warning(f"Could not delete folder '{item}': {e}")
+                print(f"⚠️ Could not delete folder '{item}': {e}")
 
     # Step 2: Restore from SingularS
     if os.path.exists(SINGULAR_FOLDER):
@@ -42,16 +46,22 @@ def restore_files():
             try:
                 shutil.move(src, dst)
                 logging.info(f"Restored singular file '{file}' to main folder")
+                print(f"🔁 Restored singular file '{file}' to main folder")
             except Exception as e:
                 logging.error(f"Error restoring singular file '{file}': {e}")
+                print(f"❌ Error restoring singular file '{file}': {e}")
         # Delete SingularS folder
         try:
             os.rmdir(SINGULAR_FOLDER)
             logging.info("Deleted 'SingularS' folder")
+            print("🗑️ Deleted 'SingularS' folder")
         except Exception as e:
             logging.warning("Could not delete 'SingularS' folder: " + str(e))
+            print("⚠️ Could not delete 'SingularS' folder: " + str(e))
 
 if __name__ == "__main__":
     logging.info("Starting restore operation...")
+    print("🔄 Starting restore operation...")
     restore_files()
     logging.info("Restore operation completed.")
+    print("✅ Restore operation completed.")
