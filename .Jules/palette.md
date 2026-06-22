@@ -1,0 +1,3 @@
+## 2024-06-22 - Visual CLI Feedback
+**Learning:** For command-line tools without a frontend (like `file_organiser.py`), immediate visual feedback (e.g., emojis and clear text via `print()`) is a crucial UX enhancer, reassuring users that operations (like starting, restoring, and errors) are executing as expected alongside background logging.
+**Action:** Always include stdout feedback with visual cues for background scripts instead of relying solely on hidden log files.
