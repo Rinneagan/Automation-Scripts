@@ -1,0 +1,3 @@
+## 2024-06-23 - CLI Visual Feedback is Critical
+**Learning:** Background logging is insufficient for interactive CLI tools; users need immediate, visual confirmation of state changes to trust the tool and feel a sense of responsiveness, especially for file operations.
+**Action:** Always complement background `.log` files with immediate stdout `print()` statements (enhanced with emojis for visual parsing) for all user-facing CLI operations.
