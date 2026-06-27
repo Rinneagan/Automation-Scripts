@@ -36,7 +36,9 @@ class FileMoverHandler(FileSystemEventHandler):
         prefix = file_base[:5]
         now = time.time()
 
-        logging.info(f"Detected file: {file_name} (prefix: {prefix})")
+        msg = f"Detected file: {file_name} (prefix: {prefix})"
+        logging.info(msg)
+        print(f"👀 {msg}")
 
         group_folder = os.path.join(FOLDER_TO_WATCH, prefix)
 
@@ -45,9 +47,13 @@ class FileMoverHandler(FileSystemEventHandler):
             try:
                 shutil.move(file_path, os.path.join(group_folder, file_name))
                 moved_files.add(file_path)
-                logging.info(f"Moved '{file_name}' directly into existing folder '{prefix}'")
+                msg_moved = f"Moved '{file_name}' directly into existing folder '{prefix}'"
+                logging.info(msg_moved)
+                print(f"📦 {msg_moved}")
             except Exception as e:
-                logging.error(f"Error moving '{file_name}' into existing folder '{prefix}': {e}")
+                msg_err = f"Error moving '{file_name}' into existing folder '{prefix}': {e}"
+                logging.error(msg_err)
+                print(f"🛑 {msg_err}")
             return
 
         # If file with same prefix was in SingularS, regroup
@@ -58,9 +64,13 @@ class FileMoverHandler(FileSystemEventHandler):
                 shutil.move(old_path, os.path.join(group_folder, old_name))
                 shutil.move(file_path, os.path.join(group_folder, file_name))
                 moved_files.update([old_path, file_path])
-                logging.info(f"Regrouped '{old_name}' and '{file_name}' into folder '{prefix}'")
+                msg_regroup = f"Regrouped '{old_name}' and '{file_name}' into folder '{prefix}'"
+                logging.info(msg_regroup)
+                print(f"🔄 {msg_regroup}")
             except Exception as e:
-                logging.error(f"Error regrouping files for prefix '{prefix}': {e}")
+                msg_err = f"Error regrouping files for prefix '{prefix}': {e}"
+                logging.error(msg_err)
+                print(f"🛑 {msg_err}")
             return
 
         # Otherwise, add to cache
@@ -90,9 +100,13 @@ class FileMoverHandler(FileSystemEventHandler):
                     try:
                         shutil.move(f_path, os.path.join(group_folder, f_name))
                         moved_files.add(f_path)
-                        logging.info(f"Grouped '{f_name}' into folder '{prefix}'")
+                        msg_grouped = f"Grouped '{f_name}' into folder '{prefix}'"
+                        logging.info(msg_grouped)
+                        print(f"📁 {msg_grouped}")
                     except Exception as e:
-                        logging.error(f"Error grouping '{f_name}': {e}")
+                        msg_err = f"Error grouping '{f_name}': {e}"
+                        logging.error(msg_err)
+                        print(f"🛑 {msg_err}")
 
                 to_remove.append(prefix)
 
@@ -105,9 +119,13 @@ class FileMoverHandler(FileSystemEventHandler):
                         shutil.move(f_path, dest)
                         moved_files.add(f_path)
                         singular_history[prefix] = (dest, f_name)
-                        logging.info(f"Moved singular '{f_name}' to 'SingularS'")
+                        msg_singular = f"Moved singular '{f_name}' to 'SingularS'"
+                        logging.info(msg_singular)
+                        print(f"🧍 {msg_singular}")
                     except Exception as e:
-                        logging.error(f"Error moving singular '{f_name}': {e}")
+                        msg_err = f"Error moving singular '{f_name}': {e}"
+                        logging.error(msg_err)
+                        print(f"🛑 {msg_err}")
                     to_remove.append(prefix)
 
         for prefix in to_remove:
@@ -127,7 +145,9 @@ class FileMoverHandler(FileSystemEventHandler):
                     try:
                         shutil.move(full_path, new_location)
                         shutil.rmtree(path)
-                        logging.info(f"Moved mistakenly grouped '{file_inside}' back to main folder")
+                        msg_revert = f"Moved mistakenly grouped '{file_inside}' back to main folder"
+                        logging.info(msg_revert)
+                        print(f"↩️  {msg_revert}")
 
                         time.sleep(1)  # Ensure file is visible to OS
 
@@ -140,11 +160,17 @@ class FileMoverHandler(FileSystemEventHandler):
                             prefix = item
                             moved_files.add(dest)
                             singular_history[prefix] = (dest, file_inside)
-                            logging.info(f"Moved mistakenly grouped '{file_inside}' directly to 'SingularS'")
+                            msg_sing_dir = f"Moved mistakenly grouped '{file_inside}' directly to 'SingularS'"
+                            logging.info(msg_sing_dir)
+                            print(f"🧍 {msg_sing_dir}")
                         else:
-                            logging.warning(f"File '{file_inside}' missing in main folder after move")
+                            msg_warn = f"File '{file_inside}' missing in main folder after move"
+                            logging.warning(msg_warn)
+                            print(f"⚠️  {msg_warn}")
                     except Exception as e:
-                        logging.error(f"Error reverting folder '{item}': {e}")
+                        msg_err = f"Error reverting folder '{item}': {e}"
+                        logging.error(msg_err)
+                        print(f"🛑 {msg_err}")
 
 
 # === Main Script ===
@@ -153,7 +179,9 @@ if __name__ == "__main__":
     observer = Observer()
     observer.schedule(handler, FOLDER_TO_WATCH, recursive=False)
     observer.start()
-    logging.info("Started watching folder...")
+    msg_start = "Started watching folder..."
+    logging.info(msg_start)
+    print(f"▶️  {msg_start}")
 
     try:
         while True:
@@ -162,5 +190,7 @@ if __name__ == "__main__":
             handler.process_cache()
     except KeyboardInterrupt:
         observer.stop()
-        logging.info("Stopped monitoring.")
+        msg_stop = "Stopped monitoring."
+        logging.info(msg_stop)
+        print(f"⏹️  {msg_stop}")
     observer.join()
