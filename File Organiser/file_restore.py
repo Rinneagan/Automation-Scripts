@@ -24,15 +24,23 @@ def restore_files():
                 dst = os.path.join(FOLDER_TO_RESTORE, file)
                 try:
                     shutil.move(src, dst)
-                    logging.info(f"Restored '{file}' from '{item}' to main folder")
+                    msg_restore = f"Restored '{file}' from '{item}' to main folder"
+                    logging.info(msg_restore)
+                    print(f"↩️  {msg_restore}")
                 except Exception as e:
-                    logging.error(f"Error restoring '{file}' from '{item}': {e}")
+                    msg_err = f"Error restoring '{file}' from '{item}': {e}"
+                    logging.error(msg_err)
+                    print(f"🛑 {msg_err}")
             # Delete the empty folder
             try:
                 os.rmdir(item_path)
-                logging.info(f"Deleted empty folder '{item}'")
+                msg_del = f"Deleted empty folder '{item}'"
+                logging.info(msg_del)
+                print(f"🗑️  {msg_del}")
             except Exception as e:
-                logging.warning(f"Could not delete folder '{item}': {e}")
+                msg_warn = f"Could not delete folder '{item}': {e}"
+                logging.warning(msg_warn)
+                print(f"⚠️  {msg_warn}")
 
     # Step 2: Restore from SingularS
     if os.path.exists(SINGULAR_FOLDER):
@@ -41,17 +49,29 @@ def restore_files():
             dst = os.path.join(FOLDER_TO_RESTORE, file)
             try:
                 shutil.move(src, dst)
-                logging.info(f"Restored singular file '{file}' to main folder")
+                msg_restore_sing = f"Restored singular file '{file}' to main folder"
+                logging.info(msg_restore_sing)
+                print(f"↩️  {msg_restore_sing}")
             except Exception as e:
-                logging.error(f"Error restoring singular file '{file}': {e}")
+                msg_err = f"Error restoring singular file '{file}': {e}"
+                logging.error(msg_err)
+                print(f"🛑 {msg_err}")
         # Delete SingularS folder
         try:
             os.rmdir(SINGULAR_FOLDER)
-            logging.info("Deleted 'SingularS' folder")
+            msg_del_sing = "Deleted 'SingularS' folder"
+            logging.info(msg_del_sing)
+            print(f"🗑️  {msg_del_sing}")
         except Exception as e:
-            logging.warning("Could not delete 'SingularS' folder: " + str(e))
+            msg_warn = "Could not delete 'SingularS' folder: " + str(e)
+            logging.warning(msg_warn)
+            print(f"⚠️  {msg_warn}")
 
 if __name__ == "__main__":
-    logging.info("Starting restore operation...")
+    msg_start = "Starting restore operation..."
+    logging.info(msg_start)
+    print(f"▶️  {msg_start}")
     restore_files()
-    logging.info("Restore operation completed.")
+    msg_end = "Restore operation completed."
+    logging.info(msg_end)
+    print(f"✅ {msg_end}")

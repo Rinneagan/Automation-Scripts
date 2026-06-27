@@ -1,0 +1,3 @@
+## 2024-07-25 - Immediate visual feedback in CLI
+**Learning:** Background logging is essential for persistence, but without immediate stdout visual feedback, CLI users might perceive the script as unresponsive. Visual cues like emojis dramatically improve the perceived responsiveness and clarity of automated background processes.
+**Action:** Ensure scripts interacting with users via CLI output provide immediate, visually distinct feedback (e.g., emojis alongside `print` statements) for significant background actions.
