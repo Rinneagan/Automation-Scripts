@@ -153,6 +153,8 @@ if __name__ == "__main__":
     observer = Observer()
     observer.schedule(handler, FOLDER_TO_WATCH, recursive=False)
     observer.start()
+    print(f"👀 Started watching folder: {FOLDER_TO_WATCH}")
+    print("Press Ctrl+C to stop.")
     logging.info("Started watching folder...")
 
     try:
@@ -161,6 +163,7 @@ if __name__ == "__main__":
             handler.fix_premature_folders()
             handler.process_cache()
     except KeyboardInterrupt:
+        print("\n🛑 Stopping file monitoring...")
         observer.stop()
         logging.info("Stopped monitoring.")
     observer.join()
