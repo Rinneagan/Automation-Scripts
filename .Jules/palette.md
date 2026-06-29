@@ -1,0 +1,3 @@
+## 2024-06-29 - CLI Visual Feedback
+**Learning:** CLI applications relying exclusively on file-based logging for tracking actions can feel unresponsive to end users, especially when the target folders aren't actively monitored.
+**Action:** Always provide immediate, visual feedback via standard output (e.g., using `print()` with emojis) for key file system actions in CLI scripts, while maintaining detailed logs in the background.
