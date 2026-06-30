@@ -1,0 +1,3 @@
+## 2024-07-02 - CLI Visual Feedback Pattern
+**Learning:** For background or long-running CLI scripts that use file-based logging (like auto-organizers), users lack visibility into what the script is actually doing unless they tail the log file.
+**Action:** Always complement `logging.info` and `logging.error` calls with corresponding `print` statements using emojis for immediate, visual feedback on stdout. This pattern improves the perceived responsiveness and UX of the CLI tool.
