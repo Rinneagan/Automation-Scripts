@@ -149,11 +149,13 @@ class FileMoverHandler(FileSystemEventHandler):
 
 # === Main Script ===
 if __name__ == "__main__":
+    print(f"👀 Starting background file watcher on: {FOLDER_TO_WATCH}")
     handler = FileMoverHandler()
     observer = Observer()
     observer.schedule(handler, FOLDER_TO_WATCH, recursive=False)
     observer.start()
     logging.info("Started watching folder...")
+    print("✅ Watcher active. Press Ctrl+C to stop.")
 
     try:
         while True:
@@ -163,4 +165,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         observer.stop()
         logging.info("Stopped monitoring.")
+        print("\n🛑 Stopped monitoring folder.")
     observer.join()

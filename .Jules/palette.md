@@ -1,0 +1,3 @@
+## 2023-11-15 - CLI Scripts Lack Terminal Feedback
+**Learning:** CLI scripts that use purely file-based logging offer no immediate visual feedback in the terminal. To users, this feels like the script has hung or failed silently, which is poor UX.
+**Action:** Always complement background file logging with immediate visual cues via `print()` statements (using emojis for quick scannability) in CLI apps.
